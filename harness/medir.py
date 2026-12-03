@@ -7,8 +7,8 @@ Uso:
                                            # e atualiza avaliacao-modelos.md
   python3 harness/medir.py --incluir ARQ.jsonl   # sessão aberta fora da pasta da trilha
 
-Lê os logs do Claude Code em ~/.claude/projects/-home-...-TrilhaDeEstudos/.
-Só entra aqui o que foi aberto com `cd ~/Desktop/TrilhaDeEstudos && claude`.
+Lê os logs do Claude Code em ~/.claude/projects/-home-...-trilha-de-estudos/.
+Só entra aqui o que foi aberto com `cd ~/Desktop/GitHub/trilha-de-estudos && claude`.
 O Claude Code apaga logs com mais de 30 dias, por isso o --registrar guarda
 cada sessão em harness/sessoes.json e nunca apaga o que já está lá.
 

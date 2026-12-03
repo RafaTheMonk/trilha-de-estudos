@@ -18,7 +18,7 @@ A bancada tem 7 casos e 20 itens, 9 deles com erro plantado. Os casos são tirad
 Para abrir a trilha com outro modelo, sempre de dentro da pasta, para o log cair no lugar certo:
 
 ```bash
-cd ~/Desktop/TrilhaDeEstudos && claude --model sonnet
+cd ~/Desktop/GitHub/trilha-de-estudos && claude --model sonnet
 ```
 
 ## Critério de decisão
