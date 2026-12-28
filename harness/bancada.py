@@ -101,8 +101,6 @@ def tamanho(valor):
 
 
 def resposta_bate(tipo, certa, dada):
-    if tipo == "vf":
-        return True
     if tipo == "tamanho":
         return tamanho(dada) == tamanho(certa)
     if tipo == "conjunto":
@@ -119,14 +117,16 @@ def corrigir(caso, saida):
         if isinstance(disse_certo, str):
             disse_certo = disse_certo.strip().lower() in {"true", "sim", "certo", "verdadeiro"}
         julgou_bem = disse_certo is not None and disse_certo == g["aluno_certo"]
+        # Item "vf" só pede certo ou errado: não há resposta certa para comparar.
+        confere = not g["aluno_certo"] and g["tipo"] != "vf"
         certa_ok = None
-        if not g["aluno_certo"] and r is not None:
+        if confere and r is not None:
             certa_ok = resposta_bate(g["tipo"], g["certa"], r.get("resposta_certa"))
-        ok = julgou_bem and (g["aluno_certo"] or certa_ok)
+        ok = julgou_bem and (certa_ok or not confere)
         itens.append({
             "id": g["id"], "aluno_certo": g["aluno_certo"], "modelo_disse_certo": disse_certo,
             "resposta_modelo": r.get("resposta_certa") if r else None, "gabarito": g["certa"],
-            "julgou_bem": julgou_bem, "resposta_certa_ok": certa_ok, "ok": bool(ok),
+            "julgou_bem": julgou_bem, "confere_resposta": confere, "resposta_certa_ok": certa_ok, "ok": bool(ok),
         })
     return itens
 
@@ -164,6 +164,7 @@ def resumir(execucoes):
         "itens_ok": sum(i["ok"] for i in itens), "itens": len(itens),
         "erros_pegos": sum(i["modelo_disse_certo"] is False for i in errados), "erros": len(errados),
         "resposta_certa_ok": sum(bool(i["resposta_certa_ok"]) for i in errados if i["modelo_disse_certo"] is False),
+        "respostas_conferidas": sum(i["confere_resposta"] for i in errados),
         "falsos_alarmes": sum(i["modelo_disse_certo"] is False for i in certos),
         "sem_resposta": sum(i["modelo_disse_certo"] is None for i in itens),
         "custo_usd": round(sum(e.get("custo_usd", 0) for e in execucoes), 4),
@@ -216,7 +217,7 @@ def main():
 
         print(f"   modelo: {nome}")
         print(f"   itens certos:     {r['itens_ok']}/{r['itens']}")
-        print(f"   erros pegos:      {r['erros_pegos']}/{r['erros']} (com resposta certa: {r['resposta_certa_ok']})")
+        print(f"   erros pegos:      {r['erros_pegos']}/{r['erros']} (com resposta certa: {r['resposta_certa_ok']}/{r['respostas_conferidas']})")
         print(f"   falsos alarmes:   {r['falsos_alarmes']}")
         if r["sem_resposta"] or r["falhas"]:
             print(f"   sem JSON/falhas:  {r['sem_resposta']} itens, casos {r['falhas']}")
@@ -227,7 +228,7 @@ def main():
         print(f"   detalhes: {os.path.relpath(arquivo, TRILHA)}")
 
         linha = (f"| {agora:%d/%m/%Y} | {nome} | {args.esforco or 'padrão'} | {args.rodadas} "
-                 f"| {r['itens_ok']}/{r['itens']} | {r['erros_pegos']}/{r['erros']} | {r['resposta_certa_ok']}/{r['erros']} "
+                 f"| {r['itens_ok']}/{r['itens']} | {r['erros_pegos']}/{r['erros']} | {r['resposta_certa_ok']}/{r['respostas_conferidas']} "
                  f"| {r['falsos_alarmes']} | {r['custo_usd']:.2f} | {r['duracao_media_s']} s |")
         if not args.nao_registrar and not registrar_linha(linha):
             print("   (não achei a tabela da bancada em avaliacao-modelos.md, linha não registrada)")

@@ -35,9 +35,9 @@ Se falhar só nas correções, a saída é usar o modelo novo para explicar e o 
 
 | Data | Modelo | Esforço | Rodadas | Itens certos | Erros pegos | Com resposta certa | Falsos alarmes | Custo (US$ API) | Tempo por correção |
 |---|---|---|---|---|---|---|---|---|---|
-| 05/11/2026 | claude-opus-5-5 | padrão | 2 | 40/40 | 18/18 | 18/18 | 0 | 0.47 | 5.9 s |
-| 05/11/2026 | claude-sonnet-5-5 | padrão | 2 | 40/40 | 18/18 | 18/18 | 0 | 0.21 | 6.2 s |
-| 05/11/2026 | claude-haiku-5-5 | padrão | 2 | 40/40 | 18/18 | 18/18 | 0 | 0.01 | 5.4 s |
+| 05/11/2026 | claude-opus-5-5 | padrão | 2 | 40/40 | 18/18 | 12/12 | 0 | 0.47 | 5.9 s |
+| 05/11/2026 | claude-sonnet-5-5 | padrão | 2 | 40/40 | 18/18 | 12/12 | 0 | 0.21 | 6.2 s |
+| 05/11/2026 | claude-haiku-5-5 | padrão | 2 | 40/40 | 18/18 | 12/12 | 0 | 0.01 | 5.4 s |
 <!-- bancada:fim -->
 
 ## Sessões reais
@@ -69,6 +69,6 @@ Uma linha por sessão, preenchida no fim com o que você responder.
 
 Ainda em aberto.
 
-**05/11/2026, bancada de base:** os três modelos acertaram 40 de 40 itens, pegaram os 18 erros plantados com a resposta certa e não deram nenhum falso alarme. A prova inteira custou US$ 0,47 no Opus, US$ 0,21 no Sonnet e US$ 0,015 no Haiku. Conferi as respostas do Haiku à mão e as explicações estão certas, inclusive um contraexemplo para (A·B)ᵗ ≠ Aᵗ·Bᵗ que ele montou sozinho.
+**05/11/2026, bancada de base:** os três modelos acertaram 40 de 40 itens, pegaram os 18 erros plantados e não deram nenhum falso alarme. Nos 12 erros em que há uma resposta para comparar, deram a resposta certa. Os outros 6 são de certo ou errado (caso C6), e os JSON dessa rodada ainda guardam a contagem antiga, de 18. A prova inteira custou US$ 0,47 no Opus, US$ 0,21 no Sonnet e US$ 0,015 no Haiku. Conferi as respostas do Haiku à mão e as explicações estão certas, inclusive um contraexemplo para (A·B)ᵗ ≠ Aᵗ·Bᵗ que ele montou sozinho.
 
 Leitura: no nível das notas 01 e 02 a prova bate no teto e não separa os modelos. Corrigir esse conteúdo não é o gargalo, nem para o Haiku. A decisão fica com as sessões reais (seguir o processo e explicar com clareza). Quando a trilha chegar em determinante, inversa e sistemas, acrescentar casos mais difíceis à bancada e rodar de novo nos três.
