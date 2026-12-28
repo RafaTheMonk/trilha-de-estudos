@@ -49,6 +49,13 @@ Se falhar só na correção, a saída é híbrida: o modelo barato explica e o O
 
 No nível atual do conteúdo a prova bate no teto: corrigir esse material não separa os modelos, nem para o Haiku. A decisão passa a depender das sessões reais e de casos mais difíceis conforme a trilha avança (determinante, inversa, sistemas). O andamento fica em [`avaliacao-modelos.md`](avaliacao-modelos.md).
 
+### Limites da prova
+
+- São 7 casos de um assunto só, em 2 rodadas. Serve para reprovar um modelo ruim, não para ordenar modelos bons.
+- No C5, o formato pedido ("lista com todos os valores possíveis") já sugere que existe mais de uma resposta.
+- 3 dos 9 erros plantados (caso C6) são afirmações de certo ou errado. Neles a nota só confere se o modelo viu o erro, não a explicação.
+- As respostas do aluno foram escritas para a prova, com erros escolhidos. Erro real de aluno pode ser mais difícil de achar.
+
 ## Estrutura
 
 ```
@@ -77,8 +84,11 @@ cd trilha-de-estudos
 claude --model sonnet                          # estudar com o modelo escolhido
 
 python3 harness/medir.py --registrar           # custo e checagens das sessões
-python3 harness/bancada.py                     # prova nos três modelos, 2 rodadas
+python3 harness/bancada.py                     # prova na versão mais nova dos três modelos, 2 rodadas
 python3 harness/bancada.py --modelos haiku --rodadas 1 --casos C1,C7
+
+# repetir o resultado de 05/11/2026, com a versão dos modelos fixada
+python3 harness/bancada.py --modelos claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
 ```
 
 A bancada gasta do limite do plano. A prova inteira custou o equivalente a US$ 0,47 no Opus e menos de US$ 0,02 no Haiku.
