@@ -10,7 +10,8 @@ Uso:
 Lê os logs do Claude Code em ~/.claude/projects/-home-...-trilha-de-estudos/.
 Só entra aqui o que foi aberto com `cd ~/Desktop/GitHub/trilha-de-estudos && claude`.
 O Claude Code apaga logs com mais de 30 dias, por isso o --registrar guarda
-cada sessão em harness/sessoes.json e nunca apaga o que já está lá.
+cada sessão em harness/sessoes.json e nunca apaga o que já está lá. O texto das
+mensagens não é gravado: ele só aparece na tela, com --turnos.
 
 Cada mensagem do Rafael abre um turno. O turno conta como "outro" (e fica fora
 do custo de estudo) quando usa pesquisa na web, subagente ou workflow, roda git
@@ -205,6 +206,11 @@ def checar_arquivos():
     return problemas
 
 
+def sem_texto(sessao):
+    """Tira o começo das mensagens antes de gravar, porque sessoes.json é público."""
+    return {**sessao, "turnos": [{k: v for k, v in t.items() if k != "texto"} for t in sessao["turnos"]]}
+
+
 def nome_curto(modelo):
     return (modelo or "?").replace("claude-", "").replace("-", " ").title().replace(" 5 5", " 5.5").replace(" 5 1", " 5.1")
 
@@ -267,6 +273,7 @@ def main():
         print(" -", p)
 
     if args.registrar:
+        guardadas = {k: sem_texto(s) for k, s in guardadas.items()}
         json.dump(guardadas, open(SESSOES, "w"), ensure_ascii=False, indent=1)
         if os.path.exists(AVALIACAO):
             texto = open(AVALIACAO).read()

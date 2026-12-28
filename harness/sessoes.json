@@ -17,61 +17,51 @@
   "python_antes_de_salvar": "1/1",
   "turnos": [
    {
-    "texto": "Indo pra trilha de matemática onde parei",
     "tipo": "estudo",
     "chamadas": 3,
     "custo": 0.4264
    },
    {
-    "texto": "Se A linha = A em uma matriz quadrática significa que a transposta des",
     "tipo": "estudo",
     "chamadas": 5,
     "custo": 0.2789
    },
    {
-    "texto": "Será que eu reduzir o modelo para economizar tokens é viável para essa",
     "tipo": "outro",
     "chamadas": 8,
     "custo": 0.9767
    },
    {
-    "texto": "Crie um harness para sabermos isso, ai vou reiniciar a sessão já com o",
     "tipo": "outro",
     "chamadas": 18,
     "custo": 1.9206
    },
    {
-    "texto": "ME traga em 3 paragráfos de maneira técnica o que desenvolvemos agora,",
     "tipo": "outro",
     "chamadas": 5,
     "custo": 0.4262
    },
    {
-    "texto": "Cria um github pro projeto, vou por no linkedin o post com o paragráfo",
     "tipo": "outro",
     "chamadas": 14,
     "custo": 1.1191
    },
    {
-    "texto": "DÊ uma reduzida nesse texto, para caber no post do linkedin mas manten",
     "tipo": "outro",
     "chamadas": 2,
     "custo": 0.1685
    },
    {
-    "texto": "fazer o seguinte crie um artigo sobre isso acho que dá para utilizar a",
     "tipo": "outro",
     "chamadas": 16,
     "custo": 1.915
    },
    {
-    "texto": "Uma imagem boa para esse artigo na internet com resolução boa",
     "tipo": "outro",
     "chamadas": 8,
     "custo": 0.696
    },
    {
-    "texto": "hashtags pro post",
     "tipo": "outro",
     "chamadas": 2,
     "custo": 0.1613
@@ -96,25 +86,21 @@
   "python_antes_de_salvar": "0/0",
   "turnos": [
    {
-    "texto": "Multiplicação de matrizes como funciona",
     "tipo": "estudo",
     "chamadas": 1,
     "custo": 0.3664
    },
    {
-    "texto": "É possível multiplicar uma matriz por exemplo eu tenho 2 com 3 colunas",
     "tipo": "estudo",
     "chamadas": 1,
     "custo": 0.0603
    },
    {
-    "texto": "e uma matriz 2 x 3 vezes 3 x 1",
     "tipo": "estudo",
     "chamadas": 1,
     "custo": 0.0299
    },
    {
-    "texto": "Crie uma pasta para esses estudos que estamos tendo no desktop, porque",
     "tipo": "outro",
     "chamadas": 8,
     "custo": 0.8503
@@ -139,37 +125,31 @@
   "python_antes_de_salvar": "0/0",
   "turnos": [
    {
-    "texto": "conseguimos continuar de onde paramos ?",
     "tipo": "estudo",
     "chamadas": 2,
     "custo": 0.2021
    },
    {
-    "texto": "Se A é uma matriz simétrica então A - A linha é - 0 correto ?",
     "tipo": "estudo",
     "chamadas": 4,
     "custo": 0.058
    },
    {
-    "texto": "sim, quero ver também como confirmar que algo é matriz simétrica, há u",
     "tipo": "estudo",
     "chamadas": 2,
     "custo": 0.0343
    },
    {
-    "texto": "consegue ver esse artifact ? https://claude.ai/artifact/5E5dBLbYtFRuEh",
     "tipo": "outro",
     "chamadas": 6,
     "custo": 0.6754
    },
    {
-    "texto": "use claude in chrome talvez te ajude a ler no meu navegador",
     "tipo": "outro",
     "chamadas": 28,
     "custo": 2.302
    },
    {
-    "texto": "sim",
     "tipo": "outro",
     "chamadas": 11,
     "custo": 0.8104
