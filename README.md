@@ -63,6 +63,7 @@ trilha-de-estudos/
 ├── CLAUDE.md               protocolo do tutor
 ├── progresso.md            mapa de assuntos, próximos passos e linha do tempo
 ├── avaliacao-modelos.md    critério e resultados da comparação de modelos
+├── LICENSE                 MIT
 ├── harness/
 │   ├── medir.py            custo e checagens das sessões reais, por modelo
 │   ├── bancada.py          mesma prova de correção para cada modelo, nota automática
