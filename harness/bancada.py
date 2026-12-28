@@ -11,11 +11,15 @@ Uso:
   python3 harness/bancada.py --modelos sonnet
   python3 harness/bancada.py --modelos opus,sonnet --rodadas 1 --casos C1,C7
   python3 harness/bancada.py --esforco high
+  python3 harness/bancada.py --modelos claude-opus-5-5    # versão fixa
+
+opus, sonnet e haiku apontam para a versão mais nova de cada família. Para repetir
+um resultado antigo, passe o id completo do modelo.
 
 Roda `claude -p` sem ferramentas, sem MCP e sem salvar sessão, numa pasta
 temporária vazia. Gasta do limite do plano: no teste de 05/11/2026 a prova
-inteira custou o equivalente a poucos centavos de dólar no Haiku e por volta
-de US$ 1 no Opus. O custo mostrado é o que o Claude Code calcula a preço de API.
+inteira custou o equivalente a poucos centavos de dólar no Haiku e US$ 0,47
+no Opus. O custo mostrado é o que o Claude Code calcula a preço de API.
 
 Resultados completos (com as explicações) vão para harness/resultados/ e uma
 linha de resumo por modelo entra na tabela da bancada em avaliacao-modelos.md.
