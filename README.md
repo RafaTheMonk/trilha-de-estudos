@@ -1,5 +1,17 @@
 # Trilha de Estudos
 
+> **In English:** a math tutor that runs in Claude Code on top of a folder of Markdown notes, plus a Python harness that checks whether a cheaper model can do the same job.
+>
+> The benchmark ([`harness/bancada.py`](harness/bancada.py)) gives each model the same 20 student answers in basic linear algebra, 9 of them with planted mistakes, and scores the corrections automatically. On November 5, 2026, with two runs each, Opus 5.5, Sonnet 5.5 and Haiku 5.5 all got 40/40 with no false alarms, at US$ 0.47, 0.21 and 0.015 (API prices). The test is too easy to tell them apart, so harder cases come next.
+>
+> To repeat that run you need Claude Code logged in and Python 3.10+:
+>
+> ```bash
+> python3 harness/bancada.py --modelos claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
+> ```
+>
+> Test cases are in [`harness/casos.json`](harness/casos.json) and raw outputs in [`harness/resultados/`](harness/resultados/). The rest of the documentation is in Portuguese.
+
 Tutor de matemática que roda no Claude Code em cima de uma pasta de Markdown, e um harness em Python que mede, com dados, se um modelo mais barato dá conta do mesmo trabalho.
 
 O conteúdo começou em álgebra linear (multiplicação de matrizes, transposta e matriz simétrica) e cresce a cada sessão de estudo.
