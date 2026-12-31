@@ -16,6 +16,10 @@ Tutor de matemática que roda no Claude Code em cima de uma pasta de Markdown, e
 
 O conteúdo começou em álgebra linear (multiplicação de matrizes, transposta e matriz simétrica) e cresce a cada sessão de estudo.
 
+**Gostou? Deixa uma estrela ⭐** no botão Star, no alto desta página. Leva um segundo e ajuda mais gente a encontrar o projeto.
+
+**Like it? Give it a star ⭐** with the Star button at the top of this page. It takes a second and helps more people find the project.
+
 ## Como o tutor funciona
 
 O protocolo está no [`CLAUDE.md`](CLAUDE.md), que o Claude Code lê no começo de cada sessão:
